@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:test_app/block.dart';
 
 // 程序的入口
 void main() {
@@ -65,67 +66,31 @@ class Towa extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 40),
-              Padding(
+              const Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: Colors.yellowAccent,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'assets/images/cat.jpg',
-                            width: 50,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W YiLan"),
-                        ],
-                      ),
+                    Block(
+                      "some title",
+                      "assets/images/cat.jpg",
+                      colour: Colors.green,
+                      number: 19,
                     ),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: Colors.purpleAccent,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'assets/images/cat.jpg',
-                            width: 50,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W YiLan"),
-                        ],
-                      ),
+                    Block(
+                      "bla bla bla",
+                      "assets/images/cat.jpg",
+                      colour: Colors.blue,
                     ),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: Colors.yellowAccent,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'assets/images/cat.jpg',
-                            width: 50,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W YiLan"),
-                        ],
-                      ),
+                    Block(
+                      "bla bla bla",
+                      "assets/images/cat.jpg",
+                      colour: Colors.red,
+                    ),
+                    Block(
+                      "bla bla bla",
+                      "assets/images/cat.jpg",
+                      colour: Colors.yellow,
                     ),
                   ],
                 ),
