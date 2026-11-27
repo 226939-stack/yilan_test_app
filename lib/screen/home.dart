@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:test_app/block.dart';
+import 'package:test_app/screen/block.dart';
 
-// 程序的入口
-void main() {
-  runApp(const Towa());
-}
+class HomePage extends StatelessWidget {
+  const HomePage({
+    super.key,
+    required this.isDarkMode,
+    required this.onToggleTheme,
+  });
 
-// 定义一个自定义的无状态组件（页面）
-class Towa extends StatelessWidget {
-  const Towa({super.key});
-
-  // 定义一个空的函数，避免代码报错
-  void doSomething() {
-    print("clicked");
-  }
+  final bool isDarkMode;
+  final void Function() onToggleTheme;
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +17,21 @@ class Towa extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            onPressed: doSomething, // 点击左侧菜单图标时触发该函数
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Menu selected')),
+              );
+            }, // 点击左侧菜单图标时触发该函数
             icon: const Icon(Icons.menu),
           ), // IconButton
           backgroundColor: Colors.blue,
           title: const Text("Profile"),
+          actions: [
+            IconButton(
+              icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
+              onPressed: onToggleTheme,
+            ),
+          ],
         ), // AppBar
         body: Center(
           child: Column(
