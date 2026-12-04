@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:test_app/screen/block.dart';
+import 'package:test_app/components/block.dart';
 import 'package:test_app/screen/home.dart';
 
 // 程序的入口

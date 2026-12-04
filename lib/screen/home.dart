@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:test_app/screen/block.dart';
+import 'package:test_app/components/block.dart';
+import 'package:test_app/components/mood_selector.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({
@@ -33,7 +34,7 @@ class HomePage extends StatelessWidget {
             ),
           ],
         ), // AppBar
-        body: Center(
+        body: SingleChildScrollView(
           child: Column(
             children: [
               const SizedBox(height: 20),
@@ -101,6 +102,8 @@ class HomePage extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: 30),
+              const MoodSelector(),
             ],
           ),
         ), // Column
