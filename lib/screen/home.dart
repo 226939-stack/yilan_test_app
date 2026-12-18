@@ -7,10 +7,12 @@ class HomePage extends StatelessWidget {
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    required this.someBar,
   });
 
   final bool isDarkMode;
   final void Function() onToggleTheme;
+  final Widget someBar;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +108,8 @@ class HomePage extends StatelessWidget {
               const MoodSelector(),
             ],
           ),
-        ), // Column
+        ),
+        bottomNavigationBar: someBar, // Column
       ), // Scaffold
     ); // MaterialApp
   }

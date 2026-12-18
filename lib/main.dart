@@ -16,12 +16,32 @@ class Towa extends StatefulWidget {
 
 class _TowaState extends State<Towa> {
   ThemeMode _themeMode = ThemeMode.light;
+  int _selectedIndex = 0;
   void _toggleTheme() {
     setState(() {
       _themeMode = _themeMode == ThemeMode.light
           ? ThemeMode.dark
           : ThemeMode.light;
     });
+  }
+
+  // keeping track of the index (function using)
+  void _onNavigationItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  // private widget for the BottemNavigationeBar
+  BottomNavigationBar _buildBottomNavigationBar() {
+    return BottomNavigationBar(
+      currentIndex: _selectedIndex,
+      onTap: _onNavigationItemTapped,
+      items: const [
+        BottomNavigationBarItem(icon: Icon(Icons.home)),
+        BottomNavigationBarItem(icon: Icon(Icons.star)),
+      ],
+    ); // BottomNavigationBar
   }
 
   @override
@@ -34,6 +54,7 @@ class _TowaState extends State<Towa> {
       home: HomePage(
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
+        someBar: _buildBottomNavigationBar(),
       ), // Scaffold
     ); // MaterialApp
   }
