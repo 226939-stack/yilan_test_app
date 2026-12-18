@@ -38,8 +38,8 @@ class _TowaState extends State<Towa> {
       currentIndex: _selectedIndex,
       onTap: _onNavigationItemTapped,
       items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home)),
-        BottomNavigationBarItem(icon: Icon(Icons.star)),
+        BottomNavigationBarItem(icon: Icon(Icons.home), label: ''),
+        BottomNavigationBarItem(icon: Icon(Icons.star), label: ''),
       ],
     ); // BottomNavigationBar
   }
